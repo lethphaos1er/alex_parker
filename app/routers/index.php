@@ -1,7 +1,10 @@
 <?php
-//par défaut
-// PATERN :/
-// CTRL : postController
-// ACTION : home
+use App\controllers\postsController;
 include_once '../app/controllers/postsController.php';
-\App\controllers\postsController\homeAction($conn);
+
+if (isset($_GET['posts'])):
+    include_once '../app/routers/postsRouter.php';
+
+else:
+      postsController\homeAction($conn);
+endif;

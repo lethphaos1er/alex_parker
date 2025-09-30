@@ -1,10 +1,37 @@
 <?php
 namespace App\models\post;
 use \PDO;
+
 function findAll(PDO $conn): array {
     $sql = "SELECT * 
             FROM posts 
             ORDER BY created_at DESC";
+            
+    $rs = $conn->prepare($sql);
+    $rs->execute();
 
-    return $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    return $rs->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function findOneById(PDO $conn, int $id): array {
+    $sql = "SELECT *
+            FROM posts
+            WHERE id = :id";
+
+    $rs = $conn->prepare($sql);
+    $rs->bindValue(':id', $id, PDO::PARAM_INT);
+    $rs->execute();
+
+    return $rs->fetch(PDO::FETCH_ASSOC);
+}
+
+function create(PDO $conn, array $data): bool {
+    $sql = "INSERT INTO posts (title, text, image, quote, category_id) VALUES (:title, :text, :image, :quote, :category_id)";
+    $rs = $conn->prepare($sql);
+    $rs->bindValue(':title', $data['title'], PDO::PARAM_STR);
+    $rs->bindValue(':text', $data['text'], PDO::PARAM_STR);
+    $rs->bindValue(':image', $data['image'], PDO::PARAM_STR);
+    $rs->bindValue(':quote', $data['quote'], PDO::PARAM_STR);
+    $rs->bindValue(':category_id', $data['category_id'], PDO::PARAM_INT);
+    return $rs->execute();
 }

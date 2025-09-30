@@ -1,0 +1,11 @@
+RewriteEngine on
+
+# URL propre : /newpost -> newForm.php
+RewriteRule ^newpost/?$ newForm.php = newPost.html [L]
+# URL propre : /newpost -> newForm.php
+RewriteRule ^newpost/?$ newFormAdd.php = newPostAdd.html [L]
+#rewrite pour les posts
+RewriteRule ^posts\/([1-9] [0-9]*)\/([a-z0-9] [a-z0-9\-]*)$ .php [L]
+# --------------------------------------------------
+RewriteCond %{REQUEST_URI} !\.(js|css|jpg|gif|zip|png|pdf)$ [NC]
+RewriteRule ^(.*)$ index.php [L]

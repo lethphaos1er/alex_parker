@@ -1,18 +1,19 @@
 <div class="col-md-3">
             <div class="about-fixed">
               <div class="my-pic">
-                <a href="index.html"
+                <a href="?"
                   ><img src="images/pic/my-pic.png" alt=""
                 /></a>
                 <nav id="menu">
                   <ul class="menu-link">
-                    <li><a href="index.html">My blog</a></li>
+                    <li><a href="?">My blog</a></li>
                   </ul>
                 </nav>
                 <ul class="menu-link">
-                  <li><a href="index.html">Life style [12]</a></li>
-                  <li><a href="index.html">Sport[23]</a></li>
-                  <li><a href="index.html">Music[46]</a></li>
+
+                  <?php include_once"../app/models/category.php"; $categories=\App\models\category\findAll($conn); foreach ($categories as $categorie):?>
+                  <li><a href="?"><?php echo $categorie['name']; ?> [12]</a></li>
+                  <?php endforeach ?>
                 </ul>
               </div>
 

@@ -7,5 +7,8 @@ function findAll(PDO $conn): array {
             FROM categories
             ORDER BY created_at DESC";
 
-    return $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    $rs = $conn->prepare($sql);
+    $rs->execute();
+
+    return $rs->fetchAll(PDO::FETCH_ASSOC);
 }
