@@ -71,3 +71,10 @@ function newFromAddAction(PDO $conn) {
         exit;
     }
 }
+
+function deletePostAction(PDO $conn, int $id) {
+    include_once '../app/models/post.php';
+    $return1 = \App\models\post\deletePostHasCategoriesByPostId($conn, $id);
+    $return = \App\models\post\deleteOneById($conn, $id);
+    header('Location: index.php');
+}

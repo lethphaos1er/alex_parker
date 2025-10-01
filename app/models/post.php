@@ -26,8 +26,10 @@ function findOneById(PDO $conn, int $id): array {
 }
 
 function create(PDO $conn, array $data): bool {
-    $sql = "INSERT INTO posts (title, text, image, quote, category_id) VALUES (:title, :text, :image, :quote, :category_id)";
+    $sql = "INSERT INTO posts (title, text, image, quote, category_id) 
+            VALUES (:title, :text, :image, :quote, :category_id)";
     $rs = $conn->prepare($sql);
+
     $rs->bindValue(':title', $data['title'], PDO::PARAM_STR);
     $rs->bindValue(':text', $data['text'], PDO::PARAM_STR);
     $rs->bindValue(':image', $data['image'], PDO::PARAM_STR);
@@ -35,3 +37,22 @@ function create(PDO $conn, array $data): bool {
     $rs->bindValue(':category_id', $data['category_id'], PDO::PARAM_INT);
     return $rs->execute();
 }
+
+function deletePostHasCategoriesByPostId(PDO $conn, int $id): bool {
+    $sql = "DELETE FROM post_has_categories
+            WHERE post_id = :id";
+
+    $rs = $conn->prepare($sql);
+    $rs->bindValue(':id', $id, PDO::PARAM_INT);
+    return $rs->execute();
+}
+
+function deleteOneById(PDO $conn, int $id): bool {
+    $sql = "DELETE FROM posts
+            WHERE id = :id";
+
+    $rs = $conn->prepare($sql);
+    $rs->bindValue(':id', $id, PDO::PARAM_INT);
+    return $rs->execute();
+}
+
