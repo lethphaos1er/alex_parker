@@ -72,9 +72,14 @@ function newFromAddAction(PDO $conn) {
     }
 }
 
-function deletePostAction(PDO $conn, int $id) {
+function findOneByIDandDelete(PDO $conn, int $id) {
     include_once '../app/models/post.php';
     $return1 = \App\models\post\deletePostHasCategoriesByPostId($conn, $id);
     $return = \App\models\post\deleteOneById($conn, $id);
     header('Location: index.php');
+}
+
+function findOneByIdAndEdit(PDO $conn, int $id): array {
+    include_once '../app/models/post.php';
+    return \App\models\post\findOneById($conn, $id);
 }

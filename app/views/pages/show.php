@@ -41,7 +41,7 @@
 
                     <!-- Post Buttons -->
                     <div>
-                      <a href="form.html" type="button" class="btn btn-primary"
+                      <a href="post/<?php echo $post['id'];?>/edit/form" type="button" class="btn btn-primary"
                         >Edit Post</a>
                       <a href="post/<?php echo $post['id'];?>/delete" type="button" class="btn btn-secondary"
                         role="button"

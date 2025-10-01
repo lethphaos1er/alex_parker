@@ -6,6 +6,9 @@ RewriteRule ^form/?$ form.php = form.html [L]
 #delete
 RewriteRule ^posts\/([1-9] [0-9]*)\/delete$ deletePost.php [L]
 
+#edit
+RewriteRule ^posts\/([1-9] [0-9]*)\/edit\/form
+
 #rewrite pour les posts
 RewriteRule ^posts\/([1-9] [0-9]*)\/([a-z0-9] [a-z0-9\-]*)$ .php [L]
 # --------------------------------------------------

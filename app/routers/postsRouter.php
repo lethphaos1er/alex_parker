@@ -17,6 +17,15 @@ switch ($post) {
     case 'newFromAdd':
         // PATTERN : /newFromAdd
         postsController\newFromAddAction($conn);
+        break;
+    case 'delete':
+        // PATTERN : /post/:id/delete
+        postsController\findOneByIDandDelete($conn, (int)$_GET['id']);
+        break;
+    case 'edit':
+        // PATTERN : /post/:id/edit/form
+        postsController\findOneByIdAndEdit($conn, (int)$_GET['id']);
+        break;
 
     default:
         // PATTERN : /
