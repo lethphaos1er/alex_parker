@@ -1,10 +1,11 @@
 <?php
+
 use App\controllers\postsController;
-include_once '../app/controllers/postsController.php';
 
-if (isset($_GET['posts'])):
-    include_once '../app/routers/postsRouter.php';
+require_once '../app/controllers/postsController.php';
 
-else:
-      postsController\homeAction($conn);
-endif;
+if (isset($_GET['posts'])) {
+    require_once '../app/routers/postsRouter.php';
+} else {
+    postsController\homeAction($conn);
+}

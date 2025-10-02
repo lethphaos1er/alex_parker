@@ -1,75 +1,42 @@
+<?php
+// S'assure qu'on a bien un tableau $post pour éviter d'autres notices
+$post = isset($post) && is_array($post) ? $post : [];
+?>
 
-<div class="col-md-9">
-            <div class="col-md-12 page-body">
-              <div class="row">
-                <div class="sub-title">
-                  <a href="index.html" title="Go to Home Page"
-                    ><h2>Back Home</h2></a
-                  >
-                  <a href="#comment" class="smoth-scroll"
-                    ><i class="icon-bubbles"></i
-                  ></a>
-                </div>
+<div class="col-md-12 blog-post">
 
-                <div class="col-md-12 content-page">
-                  <div class="col-md-12 blog-post">
-                    <div>
-                      <img src="images/blog/1.jpg" alt="">
-                    </div>
+  <div class="post-title">
+    <h1><?php echo $post['title'] ?? ''; ?></h1>
+  </div>
 
-                    <!-- Post Headline Start -->
-                    <div class="post-title">
-                      <h1>
-                        <?php echo $posts['title']; ?>
-                      </h1>
-                    </div>
-                    <!-- Post Headline End -->
+  <div class="post-info">
+    <span><?php echo !empty($post['created_at']) ? date('d/m/Y', strtotime($post['created_at'])) : ''; ?></span> |
+    <span>Life style</span>
+  </div>
 
-                    <!-- Post Detail Start -->
-                    <div class="post-info">
-                      <span><?php echo $posts['created_at']; ?></span> | <span><?php include_once"../app/models/category.php"; $categories=\App\models\category\findAll($conn); echo $posts['name']; ?></span>
-                    </div>
-                    <!-- Post Detail End -->
+  <?php if (!empty($post['image'])): ?>
+    <div class="post-image">
+      <img src="images/uploads/<?php echo $post['image']; ?>" alt="">
+    </div>
+  <?php endif; ?>
 
-                    <p><?php echo $posts['text']; ?></p>
+  <p><?php echo $post['text'] ?? ''; ?></p>
 
-                    <!-- Post Blockquote (Italic Style) Start -->
-                    <blockquote class="margin-top-40 margin-bottom-40">
-                      <p><?php echo $posts['quote']; ?></p>
-                    </blockquote>
-                    <!-- Post Blockquote (Italic Style) End -->
+  <?php if (!empty($post['quote'])): ?>
+    <blockquote><?php echo $post['quote']; ?></blockquote>
+  <?php endif; ?>
 
-                    <!-- Post Buttons -->
-                    <div>
-                      <a href="post/<?php echo $post['id'];?>/edit/form" type="button" class="btn btn-primary"
-                        >Edit Post</a>
-                      <a href="post/<?php echo $post['id'];?>/delete" type="button" class="btn btn-secondary"
-                        role="button"
-                        >Delete Post</a
-                      >
-                    </div>
-                    <!-- Post Buttons End -->
-                  </div>
-                </div>
-              </div>
-            </div>
+  <div class="post-actions" style="margin-top:20px;">
+    <a class="button button-style button-anim fa fa-long-arrow-right"
+       href="index.php?posts=edit&id=<?php echo $post['id'] ?? 0; ?>">
+      <span>Edit</span>
+    </a>
 
-            <!-- Footer Start -->
-            <div class="col-md-12 page-body margin-top-50 footer">
-              <footer>
-                <ul class="menu-link">
-                  <li><a href="index.html">My Blog</a></li>
-                </ul>
+    <a class="button button-style button-anim fa fa-long-arrow-right"
+       href="index.php?posts=delete&id=<?php echo $post['id'] ?? 0; ?>"
+       onclick="return confirm('Delete this post?');">
+      <span>Delete</span>
+    </a>
+  </div>
 
-                <p>© Copyright 2016 DevBlog. All rights reserved</p>
-
-                <!-- UiPasta Credit Start -->
-                <div class="uipasta-credit">
-                  Design By
-                  <a href="http://www.uipasta.com" target="_blank">UiPasta</a>
-                </div>
-                <!-- UiPasta Credit End -->
-              </footer>
-            </div>
-            <!-- Footer End -->
-          </div>
+</div>

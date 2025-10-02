@@ -3,8 +3,9 @@
               <div class="row">
                 <div class="col-md-12 content-page">
                   <!-- ADD A POST -->
-                  <a href="?posts=form" role="button" class="btn btn-primary">
-                    Add a Post</a>
+                  <a href="index.php?posts=add" type="button" class="btn btn-primary">
+                    Add a Post
+                  </a>
 
                   <!-- ADD A POST END -->
 
@@ -13,7 +14,7 @@
                   <!-- Blog Post End -->
 
           <!-- right sidebar end -->
-          <?php include '_sideBar.php';?>
+          <?php include '_pagesCounter.php';?>
 
             <!-- Footer Start -->
             <?php include '_footer.php';?>

@@ -1,34 +1,35 @@
 <?php
 use App\controllers\postsController;
-include_once '../app/controllers/postsController.php';
+require_once '../app/controllers/postsController.php';
 
-$post = $_GET['posts'];
+$action = $_GET['posts'] ?? 'home';
 
-switch ($post) {
-    case 'show':
-        // PATTERN : /post/:id
-        postsController\showAction($conn, (int)$_GET['id']);
-        break;
-
-    case 'form':
-        // PATTERN : /form
+switch ($action) {
+    case 'add':        // index.php?posts=add
         postsController\formAction($conn);
         break;
-    case 'newFromAdd':
-        // PATTERN : /newFromAdd
-        postsController\newFromAddAction($conn);
+
+    case 'show':
+        postsController\showAction($conn, (int)($_GET['id'] ?? 0));
         break;
-    case 'delete':
-        // PATTERN : /post/:id/delete
-        postsController\findOneByIDandDelete($conn, (int)$_GET['id']);
+
+    case 'insert':
+        postsController\insertAction($conn);
         break;
+
     case 'edit':
-        // PATTERN : /post/:id/edit/form
-        postsController\findOneByIdAndEdit($conn, (int)$_GET['id']);
+        postsController\editFormAction($conn, (int)($_GET['id'] ?? 0));
+        break;
+
+    case 'update':
+        postsController\updateAction($conn, (int)($_GET['id'] ?? 0));
+        break;
+
+    case 'delete':
+        postsController\deleteAction($conn, (int)($_GET['id'] ?? 0));
         break;
 
     default:
-        // PATTERN : /
         postsController\homeAction($conn);
         break;
 }
